@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIMAN - Belleza Coreana Exclusiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de colores y tipografía para un diseño coherente */
+        :root {
+            --color-primary: #ffffff;
+            --color-secondary: #f0f0f0;
+            --color-accent: #8b9288;
+            --color-text: #333333;
+            --color-hover: #b4c1b1;
+        }
+
+        /* Reset y estilos base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* SECCIÓN 1: CABECERA Y PROPUESTA DE VALOR */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.8);
+        }
+        
+        .header-content {
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--color-primary);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--color-primary);
+            margin-top: 10px;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        .cta-header {
+            margin-top: 40px;
+            padding: 12px 25px;
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            animation: fadeIn 3s ease-in-out;
+            border: 2px solid var(--color-accent);
+        }
+
+        .cta-header:hover {
+            background-color: var(--color-hover);
+            border-color: var(--color-hover);
+        }
+
+        /* Estilos Generales para Secciones */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: 60px;
+        }
+        
+        /* SECCIÓN 2: PROBLEMA Y SOLUCIÓN */
+        #problema-solucion p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+        }
+
+        /* SECCIÓN 3: PRODUCTOS DESTACADOS Y SUS BENEFICIOS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--color-secondary);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: bold;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-hover);
+        }
+
+        /* SECCIÓN 4: TESTIMONIOS Y PRUEBA SOCIAL */
+        .testimonials {
+            background-color: var(--color-secondary);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            animation: scroll-testimonials 20s linear infinite; /* Animación de scroll */
+        }
+        
+        .testimonial-card-wrapper {
+            flex-shrink: 0;
+            width: 80%;
+            margin-right: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--color-primary);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .testimonial-card blockquote {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+        }
+        
+        .trust-seals {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .trust-seals img {
+            width: 100px;
+            margin: 0 15px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
